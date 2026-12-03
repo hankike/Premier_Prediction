@@ -169,14 +169,14 @@ def create_df(url):
 # Creating the graph code
 
 # Record Splits With One Bar
-def record_splits_graph(results):
-    results = results.sort_values(
+def record_splits_graph(df):
+    df = df.sort_values(
         "Wins",
         ascending=False
     ).reset_index(drop=True)
 
     fig = px.bar(
-        results,
+        df,
         x="Team",
         y=["Wins", "Losses", "Draws"],
         title="Premier League Record Splits, 2019 - 2026",
